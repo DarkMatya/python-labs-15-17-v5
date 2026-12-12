@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
@@ -27,6 +28,11 @@ class Device(models.Model):
     name = models.CharField("назва", max_length=80)
     # unique=True -> UNIQUE-індекс у таблиці; дублікат відхиляє сама база.
     serial = models.CharField("серійний номер", max_length=40, unique=True)
+    # ЛР18: власник пристрою. null=True - старі пристрої лишаються без вигаданого
+    # власника; PROTECT - не можна видалити користувача, якому належить пристрій.
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT,
+                              related_name="devices", null=True, blank=True,
+                              verbose_name="власник")
     # M:N - Django створює проміжну таблицю monitoring_device_tags.
     tags = models.ManyToManyField(Tag, blank=True, related_name="devices", verbose_name="мітки")
 
