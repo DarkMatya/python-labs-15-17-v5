@@ -1,0 +1,107 @@
+{
+  "variant": 5,
+  "scenario": "Кімната мережевого обладнання",
+  "devices": [
+    {
+      "name": "Мережа стійка",
+      "serial": "V05-A"
+    },
+    {
+      "name": "Мережа шафа",
+      "serial": "V05-B"
+    },
+    {
+      "name": "Офіс",
+      "serial": "V05-C"
+    }
+  ],
+  "passports": [
+    {
+      "serial": "V05-A",
+      "location": "Стійка А"
+    },
+    {
+      "serial": "V05-B",
+      "location": "Шафа Б"
+    }
+  ],
+  "tags": [
+    "Мережеве",
+    "Вентиляція",
+    "Резерв"
+  ],
+  "device_tags": {
+    "V05-A": [
+      "Мережеве",
+      "Вентиляція"
+    ],
+    "V05-B": [
+      "Мережеве"
+    ],
+    "V05-C": [
+      "Резерв"
+    ]
+  },
+  "measurements": [
+    {
+      "serial": "V05-A",
+      "temperature": "29.00",
+      "measured_at": "2026-10-05T08:00:00+00:00"
+    },
+    {
+      "serial": "V05-A",
+      "temperature": "31.00",
+      "measured_at": "2026-10-05T08:30:00+00:00"
+    },
+    {
+      "serial": "V05-A",
+      "temperature": "30.00",
+      "measured_at": "2026-10-05T09:00:00+00:00"
+    },
+    {
+      "serial": "V05-A",
+      "temperature": "36.00",
+      "measured_at": "2026-10-05T09:30:00+00:00"
+    },
+    {
+      "serial": "V05-A",
+      "temperature": "32.00",
+      "measured_at": "2026-10-05T10:00:00+00:00"
+    },
+    {
+      "serial": "V05-B",
+      "temperature": "33.00",
+      "measured_at": "2026-10-05T08:00:00+00:00"
+    },
+    {
+      "serial": "V05-B",
+      "temperature": "32.00",
+      "measured_at": "2026-10-05T08:30:00+00:00"
+    },
+    {
+      "serial": "V05-B",
+      "temperature": "35.00",
+      "measured_at": "2026-10-05T09:00:00+00:00"
+    },
+    {
+      "serial": "V05-B",
+      "temperature": "37.00",
+      "measured_at": "2026-10-05T09:30:00+00:00"
+    },
+    {
+      "serial": "V05-B",
+      "temperature": "34.00",
+      "measured_at": "2026-10-05T10:00:00+00:00"
+    }
+  ],
+  "search": {
+    "q": "Мережа",
+    "expected_serials": [
+      "V05-A",
+      "V05-B"
+    ],
+    "no_match": "неіснуючий-зразок"
+  },
+  "threshold": "35",
+  "extra_criterion": "На сторінці пристрою позначайте перевищення temperature > 35. Рівність порогу не є перевищенням."
+}
