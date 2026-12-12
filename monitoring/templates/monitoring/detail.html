@@ -3,6 +3,7 @@
 {% block content %}
 <h1>{{ device.name }}</h1>
 <p>Серійний номер: {{ device.serial }}</p>
+<p>Власник: {% if device.owner %}{{ device.owner.get_username }}{% else %}не призначено{% endif %}</p>
 <p>Паспорт: {% if passport %}{{ passport.location }}{% else %}немає паспорта{% endif %}</p>
 <p>Мітки: {% for tag in device.tags.all %}{{ tag.name }}{% if not forloop.last %}, {% endif %}{% empty %}без міток{% endfor %}</p>
 <h2>Вимірювання (від найновішого)</h2>
@@ -17,5 +18,5 @@
 {% else %}
 <p>Вимірювань немає — середня температура: немає даних.</p>
 {% endif %}
-<p><a href="{% url 'monitoring:index' %}">Усі пристрої</a></p>
+<p><a href="{% url 'monitoring:index' %}">Усі пристрої</a>{% if user.is_authenticated %} · <a href="{% url 'monitoring:create' %}">Нове вимірювання</a>{% endif %}</p>
 {% endblock %}

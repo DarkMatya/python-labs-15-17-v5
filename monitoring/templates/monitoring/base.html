@@ -6,8 +6,9 @@ body{font:17px/1.5 system-ui,sans-serif;max-width:960px;margin:32px auto;padding
 table{border-collapse:collapse;width:100%;background:#fff}
 th,td{padding:8px 12px;border:1px solid #b9c6cc;text-align:left} th{background:#e3ecef}
 a{color:#13607c} input,button{font:inherit;padding:4px 8px}
-.note{color:#5a6d76;font-size:14px} .over{color:#a3141e;font-weight:bold}
+.note{color:#5a6d76;font-size:14px} .over{color:#a3141e;font-weight:bold} .errorlist{color:#a3141e} .helptext{color:#5a6d76;font-size:14px}
 </style></head><body>
-<p class="note">Навчальний проєкт • варіант 5 • вигадані пристрої</p>
+<p class="note">Навчальний проєкт • варіант 5 • вигадані пристрої •
+{% if user.is_authenticated %}ви увійшли як {{ user.get_username }} • <a href="{% url 'monitoring:create' %}">нове вимірювання</a>{% else %}<a href="{% url 'admin:login' %}?next={% url 'monitoring:create' %}">увійти, щоб додати вимірювання</a>{% endif %}</p>
 {% block content %}{% endblock %}
 </body></html>

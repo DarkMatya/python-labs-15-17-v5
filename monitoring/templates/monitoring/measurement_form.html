@@ -1,0 +1,15 @@
+{% extends "monitoring/base.html" %}
+{% block title %}Нове вимірювання{% endblock %}
+{% block content %}
+<h1>Нове вимірювання</h1>
+{% if not form.fields.device.queryset.exists %}
+<p class="over">Вам не призначено жодного пристрою — вимірювання додати не можна.
+Попросіть адміністратора призначити власника в /admin/.</p>
+{% endif %}
+<form method="post">{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Зберегти вимірювання</button>
+</form>
+<p class="note">У списку лише ваші пристрої. Перевищення: температура &gt; 35 °C.</p>
+<p><a href="{% url 'monitoring:index' %}">Усі пристрої</a></p>
+{% endblock %}
