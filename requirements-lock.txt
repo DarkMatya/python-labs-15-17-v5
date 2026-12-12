@@ -8,3 +8,4 @@ Jinja2==3.1.6
 MarkupSafe==3.0.4
 sqlparse==0.6.1
 Werkzeug==3.1.9
+tzdata==2026.6 ; sys_platform == "win32"
