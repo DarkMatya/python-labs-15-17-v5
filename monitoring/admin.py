@@ -1,1 +1,9 @@
-from django.contrib import admin  # noqa: F401  (моделей ще немає - ЛР16)
+from django.contrib import admin
+
+from .models import Device
+
+
+@admin.register(Device)
+class DeviceAdmin(admin.ModelAdmin):
+    list_display = ["name", "serial"]
+    search_fields = ["name", "serial"]

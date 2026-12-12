@@ -1,0 +1,14 @@
+{% extends "monitoring/base.html" %}
+{% block content %}
+<h1>Кімната мережевого обладнання</h1>
+<form method="get" action="{% url 'monitoring:index' %}">
+  <label for="q">Частина назви</label>
+  <input id="q" name="q" value="{{ q }}"> <button type="submit">Пошук</button>
+</form>
+{% if q %}<p>Результати пошуку «{{ q }}»: {{ devices|length }}</p>{% endif %}
+<table><thead><tr><th>Назва</th><th>Серійний номер</th></tr></thead><tbody>
+{% for device in devices %}
+<tr><td><a href="{% url 'monitoring:detail' device.pk %}">{{ device.name }}</a></td><td>{{ device.serial }}</td></tr>
+{% empty %}<tr><td colspan="2">Пристроїв немає</td></tr>
+{% endfor %}</tbody></table>
+{% endblock %}

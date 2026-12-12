@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><title>Пристрої (Flask)</title></head>
-<body><h1>Пристрої (Flask)</h1><ul>
-{% for device in devices %}<li><a href="{{ url_for('detail', device_id=device.id) }}">{{ device.name }}</a> ({{ device.serial }})</li>
-{% endfor %}</ul></body></html>
+<body><h1>Пристрої (Flask)</h1>
+<form method="get"><input name="q" value="{{ q }}"><button>Пошук</button></form>
+<ul>{% for device in devices %}<li><a href="{{ url_for('detail', device_id=device.id) }}">{{ device.name }}</a> ({{ device.serial }})</li>
+{% else %}<li>Пристроїв немає</li>{% endfor %}</ul></body></html>
