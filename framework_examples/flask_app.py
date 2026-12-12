@@ -1,4 +1,4 @@
-"""Порівняльний Flask-застосунок (ЛР15-16). Запуск із папки проєкту:
+"""Порівняльний Flask-застосунок (ЛР15-18). Запуск із папки проєкту:
 python -m flask --app framework_examples.flask_app run --port 5000
 """
 from flask import Flask, abort, jsonify, render_template, request
@@ -19,7 +19,11 @@ def index():
 
 @app.get("/devices")
 def devices():
-    return jsonify(list_devices())
+    q = request.args.get("q", "").strip()
+    items = list_devices()
+    if q:
+        items = [d for d in items if q.casefold() in d["name"].casefold()]
+    return jsonify(items)
 
 
 @app.get("/devices/<int:device_id>")  # конвертер int, як <int:pk> у Django
